@@ -1,0 +1,22 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void {
+        Schema::table('notifications', function (Blueprint $table) {
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('title');
+            $table->text('message');
+            $table->boolean('read')->default(false);
+        });
+    }
+
+    public function down(): void {
+        Schema::table('notifications', function (Blueprint $table) {
+            $table->dropColumn(['user_id', 'title', 'message', 'read']);
+        });
+    }
+};
